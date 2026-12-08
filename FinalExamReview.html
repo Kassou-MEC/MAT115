@@ -162,126 +162,126 @@ const figTri = '<svg class="fig" viewBox="0 0 380 290" width="380" role="img" ar
 
 /* ---------- questions ---------- */
 const P = [
-{ topic:"Absolute value inequality", prompt:"Solve for $x$. Give your answer as an interval.", math:R`5-3\,|x-2|\le -7`, steps:[
-  {t:"Isolate the absolute value. Subtract 5 from both sides.", m:R`-3\,|x-2|\le -12`},
-  {t:"Divide both sides by $-3$. Dividing by a negative number <b>flips</b> the inequality sign.", m:R`|x-2|\ge 4`},
-  {t:"The distance from 2 is at least 4. A &ldquo;greater than&rdquo; absolute value splits into two separate cases joined by <b>or</b>.", m:R`x-2\le -4\qquad\text{or}\qquad x-2\ge 4`},
-  {t:"Add 2 in each case.", m:R`x\le -2\qquad\text{or}\qquad x\ge 6`},
-  {t:"Write both pieces in interval notation. The endpoints are included, so use brackets.", m:R`(-\infty,\,-2\,]\;\cup\;[\,6,\,\infty)`, ans:1}
+{ topic:"Absolute value inequality", prompt:R`Solve for $x$. Give your answer as an interval.`, math:R`5-3\,|x-2|\le -7`, steps:[
+  {t:R`Isolate the absolute value. Subtract 5 from both sides.`, m:R`-3\,|x-2|\le -12`},
+  {t:R`Divide both sides by $-3$. Dividing by a negative number <b>flips</b> the inequality sign.`, m:R`|x-2|\ge 4`},
+  {t:R`The distance from 2 is at least 4. A &ldquo;greater than&rdquo; absolute value splits into two separate cases joined by <b>or</b>.`, m:R`x-2\le -4\qquad\text{or}\qquad x-2\ge 4`},
+  {t:R`Add 2 in each case.`, m:R`x\le -2\qquad\text{or}\qquad x\ge 6`},
+  {t:R`Write both pieces in interval notation. The endpoints are included, so use brackets.`, m:R`(-\infty,\,-2\,]\;\cup\;[\,6,\,\infty)`, ans:1}
 ]},
-{ topic:"Equation of a line", prompt:"Find the linear equation $y=mx+b$ for the line that passes through the points $(6,-2)$ and $(-3,-8)$.", steps:[
-  {t:"Find the slope with the slope formula.", m:R`m=\frac{y_2-y_1}{x_2-x_1}=\frac{-8-(-2)}{-3-6}=\frac{-6}{-9}=\frac{2}{3}`},
-  {t:"Substitute the slope and one point, say $(6,-2)$, into $y=mx+b$.", m:R`-2=\tfrac{2}{3}(6)+b`},
-  {t:"Simplify and solve for $b$.", m:R`-2=4+b\quad\Longrightarrow\quad b=-6`},
-  {t:"Write the equation.", m:R`y=\tfrac{2}{3}x-6`, ans:1},
-  {t:"Check with the other point, $(-3,-8)$.", m:R`\tfrac{2}{3}(-3)-6=-2-6=-8\;\checkmark`}
+{ topic:"Equation of a line", prompt:R`Find the linear equation $y=mx+b$ for the line that passes through the points $(6,-2)$ and $(-3,-8)$.`, steps:[
+  {t:R`Find the slope with the slope formula.`, m:R`m=\frac{y_2-y_1}{x_2-x_1}=\frac{-8-(-2)}{-3-6}=\frac{-6}{-9}=\frac{2}{3}`},
+  {t:R`Substitute the slope and one point, say $(6,-2)$, into $y=mx+b$.`, m:R`-2=\tfrac{2}{3}(6)+b`},
+  {t:R`Simplify and solve for $b$.`, m:R`-2=4+b\quad\Longrightarrow\quad b=-6`},
+  {t:R`Write the equation.`, m:R`y=\tfrac{2}{3}x-6`, ans:1},
+  {t:R`Check with the other point, $(-3,-8)$.`, m:R`\tfrac{2}{3}(-3)-6=-2-6=-8\;\checkmark`}
 ]},
-{ topic:"System of linear equations", prompt:"Solve the following system of linear equations for $x$ and $y$. Write your answer as an ordered pair.", math:R`\begin{cases}-2x+3y=7\\[2pt] \;\;\,x+5y=16\end{cases}`, steps:[
-  {t:"Use substitution. The second equation has $x$ with coefficient 1, so solve it for $x$.", m:R`x=16-5y`},
-  {t:"Substitute this expression for $x$ in the first equation.", m:R`-2(16-5y)+3y=7`},
-  {t:"Distribute and combine like terms.", m:R`-32+10y+3y=7\quad\Longrightarrow\quad 13y=39\quad\Longrightarrow\quad y=3`},
-  {t:"Back-substitute $y=3$ to find $x$.", m:R`x=16-5(3)=1`},
-  {t:"Write the solution as an ordered pair $(x,y)$.", m:R`(1,\,3)`, ans:1},
-  {t:"Check in both original equations.", m:R`-2(1)+3(3)=7\;\checkmark\qquad 1+5(3)=16\;\checkmark`}
+{ topic:"System of linear equations", prompt:R`Solve the following system of linear equations for $x$ and $y$. Write your answer as an ordered pair.`, math:R`\begin{cases}-2x+3y=7\\[2pt] \;\;\,x+5y=16\end{cases}`, steps:[
+  {t:R`Use substitution. The second equation has $x$ with coefficient 1, so solve it for $x$.`, m:R`x=16-5y`},
+  {t:R`Substitute this expression for $x$ in the first equation.`, m:R`-2(16-5y)+3y=7`},
+  {t:R`Distribute and combine like terms.`, m:R`-32+10y+3y=7\quad\Longrightarrow\quad 13y=39\quad\Longrightarrow\quad y=3`},
+  {t:R`Back-substitute $y=3$ to find $x$.`, m:R`x=16-5(3)=1`},
+  {t:R`Write the solution as an ordered pair $(x,y)$.`, m:R`(1,\,3)`, ans:1},
+  {t:R`Check in both original equations.`, m:R`-2(1)+3(3)=7\;\checkmark\qquad 1+5(3)=16\;\checkmark`}
 ]},
-{ topic:"Radical equation", prompt:"Solve for $x$.", math:R`x-\sqrt{x-5}=5`, steps:[
-  {t:"Isolate the radical on one side.", m:R`x-5=\sqrt{x-5}`},
-  {t:"Square both sides to remove the square root.", m:R`(x-5)^2=x-5`},
-  {t:"Expand and move everything to one side. Do not divide by $(x-5)$: that would lose a solution.", m:R`x^2-10x+25=x-5\quad\Longrightarrow\quad x^2-11x+30=0`},
-  {t:"Factor and solve.", m:R`(x-5)(x-6)=0\quad\Longrightarrow\quad x=5\ \text{ or }\ x=6`},
-  {t:"Squaring can create extraneous solutions, so check both in the <b>original</b> equation.", m:R`5-\sqrt{5-5}=5-0=5\;\checkmark\qquad 6-\sqrt{6-5}=6-1=5\;\checkmark`},
-  {t:"Both values work.", m:R`x=5\ \text{ and }\ x=6`, ans:1}
+{ topic:"Radical equation", prompt:R`Solve for $x$.`, math:R`x-\sqrt{x-5}=5`, steps:[
+  {t:R`Isolate the radical on one side.`, m:R`x-5=\sqrt{x-5}`},
+  {t:R`Square both sides to remove the square root.`, m:R`(x-5)^2=x-5`},
+  {t:R`Expand and move everything to one side. Do not divide by $(x-5)$: that would lose a solution.`, m:R`x^2-10x+25=x-5\quad\Longrightarrow\quad x^2-11x+30=0`},
+  {t:R`Factor and solve.`, m:R`(x-5)(x-6)=0\quad\Longrightarrow\quad x=5\ \text{ or }\ x=6`},
+  {t:R`Squaring can create extraneous solutions, so check both in the <b>original</b> equation.`, m:R`5-\sqrt{5-5}=5-0=5\;\checkmark\qquad 6-\sqrt{6-5}=6-1=5\;\checkmark`},
+  {t:R`Both values work.`, m:R`x=5\ \text{ and }\ x=6`, ans:1}
 ]},
-{ topic:"Difference quotient", prompt:"Assuming $h\ne 0$, compute $\dfrac{f(x+h)-f(x)}{h}$ for the quadratic function", math:R`f(x)=-3x^2+5x`, steps:[
-  {t:"Find $f(x+h)$. Replace every $x$ with $(x+h)$.", m:R`f(x+h)=-3(x+h)^2+5(x+h)`},
-  {t:"Expand. Remember $(x+h)^2=x^2+2xh+h^2$.", m:R`f(x+h)=-3x^2-6xh-3h^2+5x+5h`},
-  {t:"Subtract $f(x)$. Use parentheses so the minus sign reaches every term.", m:R`f(x+h)-f(x)=\left(-3x^2-6xh-3h^2+5x+5h\right)-\left(-3x^2+5x\right)`},
-  {t:"The $-3x^2$ and $5x$ terms cancel. Every term left has a factor of $h$.", m:R`f(x+h)-f(x)=-6xh-3h^2+5h`},
-  {t:"Divide by $h$. Factor $h$ from the numerator and cancel.", m:R`\frac{h\,(-6x-3h+5)}{h}`},
-  {t:"Simplified difference quotient.", m:R`-6x-3h+5`, ans:1}
+{ topic:"Difference quotient", prompt:R`Assuming $h\ne 0$, compute $\dfrac{f(x+h)-f(x)}{h}$ for the quadratic function`, math:R`f(x)=-3x^2+5x`, steps:[
+  {t:R`Find $f(x+h)$. Replace every $x$ with $(x+h)$.`, m:R`f(x+h)=-3(x+h)^2+5(x+h)`},
+  {t:R`Expand. Remember $(x+h)^2=x^2+2xh+h^2$.`, m:R`f(x+h)=-3x^2-6xh-3h^2+5x+5h`},
+  {t:R`Subtract $f(x)$. Use parentheses so the minus sign reaches every term.`, m:R`f(x+h)-f(x)=\left(-3x^2-6xh-3h^2+5x+5h\right)-\left(-3x^2+5x\right)`},
+  {t:R`The $-3x^2$ and $5x$ terms cancel. Every term left has a factor of $h$.`, m:R`f(x+h)-f(x)=-6xh-3h^2+5h`},
+  {t:R`Divide by $h$. Factor $h$ from the numerator and cancel.`, m:R`\frac{h\,(-6x-3h+5)}{h}`},
+  {t:R`Simplified difference quotient.`, m:R`-6x-3h+5`, ans:1}
 ]},
-{ topic:"Polynomial division", prompt:"Find the quotient and remainder.", math:R`(2x^2-7x+4)\div(x-3)`, steps:[
-  {t:"Divide the leading terms. This is the first term of the quotient.", m:R`\frac{2x^2}{x}=2x`},
-  {t:"Multiply $2x$ by the divisor and subtract from the dividend.", m:R`(2x^2-7x+4)-\underbrace{(2x^2-6x)}_{2x(x-3)}=-x+4`},
-  {t:"Divide the leading terms again. This is the next term of the quotient.", m:R`\frac{-x}{x}=-1`},
-  {t:"Multiply $-1$ by the divisor and subtract.", m:R`(-x+4)-\underbrace{(-x+3)}_{-1(x-3)}=1`},
-  {t:"The degree of 1 is less than the degree of $x-3$, so stop.", m:R`\text{Quotient: }2x-1\qquad\text{Remainder: }1`, ans:1},
-  {t:"Same result by synthetic division with $c=3$.", m:R`\begin{array}{r|rrr}3&2&-7&4\\&&6&-3\\\hline&2&-1&1\end{array}`},
-  {t:"Check: divisor × quotient + remainder gives back the dividend.", m:R`(x-3)(2x-1)+1=2x^2-7x+3+1=2x^2-7x+4\;\checkmark`}
+{ topic:"Polynomial division", prompt:R`Find the quotient and remainder.`, math:R`(2x^2-7x+4)\div(x-3)`, steps:[
+  {t:R`Divide the leading terms. This is the first term of the quotient.`, m:R`\frac{2x^2}{x}=2x`},
+  {t:R`Multiply $2x$ by the divisor and subtract from the dividend.`, m:R`(2x^2-7x+4)-\underbrace{(2x^2-6x)}_{2x(x-3)}=-x+4`},
+  {t:R`Divide the leading terms again. This is the next term of the quotient.`, m:R`\frac{-x}{x}=-1`},
+  {t:R`Multiply $-1$ by the divisor and subtract.`, m:R`(-x+4)-\underbrace{(-x+3)}_{-1(x-3)}=1`},
+  {t:R`The degree of 1 is less than the degree of $x-3$, so stop.`, m:R`\text{Quotient: }2x-1\qquad\text{Remainder: }1`, ans:1},
+  {t:R`Same result by synthetic division with $c=3$.`, m:R`\begin{array}{r|rrr}3&2&-7&4\\&&6&-3\\\hline&2&-1&1\end{array}`},
+  {t:R`Check: divisor × quotient + remainder gives back the dividend.`, m:R`(x-3)(2x-1)+1=2x^2-7x+3+1=2x^2-7x+4\;\checkmark`}
 ]},
-{ topic:"Maximizing area", prompt:"Chase wants to build a rectangular pen for his animals. One side of the pen will be against the barn; the other three sides will be enclosed with wire fencing. If Chase has 900 feet of fencing, what dimensions would maximize the area of the pen?", steps:[
-  {t:"Draw the pen and name the sides. Let $x$ be each side that touches the barn. The fence covers $x+x+\text{(long side)}=900$, so the long side is $900-2x$.", svg:figPen},
-  {t:"Write the area as a function of $x$.", m:R`A(x)=x\,(900-2x)=-2x^2+900x`},
-  {t:"This is a parabola that opens down ($a=-2$), so the maximum is at the vertex.", m:R`x=-\frac{b}{2a}=-\frac{900}{2(-2)}=225`},
-  {t:"Find the side parallel to the barn.", m:R`900-2(225)=450`},
-  {t:"Dimensions that maximize the area. The 450 ft side is parallel to the barn.", m:R`225\text{ ft}\times 450\text{ ft}`, ans:1},
-  {t:"The maximum area, if asked.", m:R`A(225)=225\cdot 450=101{,}250\text{ ft}^2`}
+{ topic:"Maximizing area", prompt:R`Chase wants to build a rectangular pen for his animals. One side of the pen will be against the barn; the other three sides will be enclosed with wire fencing. If Chase has 900 feet of fencing, what dimensions would maximize the area of the pen?`, steps:[
+  {t:R`Draw the pen and name the sides. Let $x$ be each side that touches the barn. The fence covers $x+x+\text{(long side)}=900$, so the long side is $900-2x$.`, svg:figPen},
+  {t:R`Write the area as a function of $x$.`, m:R`A(x)=x\,(900-2x)=-2x^2+900x`},
+  {t:R`This is a parabola that opens down ($a=-2$), so the maximum is at the vertex.`, m:R`x=-\frac{b}{2a}=-\frac{900}{2(-2)}=225`},
+  {t:R`Find the side parallel to the barn.`, m:R`900-2(225)=450`},
+  {t:R`Dimensions that maximize the area. The 450 ft side is parallel to the barn.`, m:R`225\text{ ft}\times 450\text{ ft}`, ans:1},
+  {t:R`The maximum area, if asked.`, m:R`A(225)=225\cdot 450=101{,}250\text{ ft}^2`}
 ]},
-{ topic:"Inverse function", prompt:"Find the inverse $f^{-1}(x)$ for the one-to-one function", math:R`f(x)=\frac{-2x-3}{5x+2}`, steps:[
-  {t:"Write $y$ in place of $f(x)$, then swap $x$ and $y$.", m:R`x=\frac{-2y-3}{5y+2}`},
-  {t:"Multiply both sides by $(5y+2)$ and distribute.", m:R`x(5y+2)=-2y-3\quad\Longrightarrow\quad 5xy+2x=-2y-3`},
-  {t:"Collect every term with $y$ on the left and everything else on the right.", m:R`5xy+2y=-2x-3`},
-  {t:"Factor out $y$.", m:R`y\,(5x+2)=-2x-3`},
-  {t:"Divide by $(5x+2)$.", m:R`y=\frac{-2x-3}{5x+2}`},
-  {t:"Write the inverse. This function is its own inverse, which is allowed.", m:R`f^{-1}(x)=\frac{-2x-3}{5x+2}`, ans:1}
+{ topic:"Inverse function", prompt:R`Find the inverse $f^{-1}(x)$ for the one-to-one function`, math:R`f(x)=\frac{-2x-3}{5x+2}`, steps:[
+  {t:R`Write $y$ in place of $f(x)$, then swap $x$ and $y$.`, m:R`x=\frac{-2y-3}{5y+2}`},
+  {t:R`Multiply both sides by $(5y+2)$ and distribute.`, m:R`x(5y+2)=-2y-3\quad\Longrightarrow\quad 5xy+2x=-2y-3`},
+  {t:R`Collect every term with $y$ on the left and everything else on the right.`, m:R`5xy+2y=-2x-3`},
+  {t:R`Factor out $y$.`, m:R`y\,(5x+2)=-2x-3`},
+  {t:R`Divide by $(5x+2)$.`, m:R`y=\frac{-2x-3}{5x+2}`},
+  {t:R`Write the inverse. This function is its own inverse, which is allowed.`, m:R`f^{-1}(x)=\frac{-2x-3}{5x+2}`, ans:1}
 ]},
-{ topic:"Dividing rational expressions", prompt:"Divide and simplify:", math:R`\frac{x^2-7x+12}{x^2-9}\div\frac{2x-8}{x-5}`, steps:[
-  {t:"To divide by a fraction, multiply by its reciprocal.", m:R`\frac{x^2-7x+12}{x^2-9}\cdot\frac{x-5}{2x-8}`},
-  {t:"Factor every numerator and denominator.", m:R`x^2-7x+12=(x-3)(x-4)\qquad x^2-9=(x-3)(x+3)\qquad 2x-8=2(x-4)`},
-  {t:"Rewrite the product in factored form.", m:R`\frac{(x-3)(x-4)}{(x-3)(x+3)}\cdot\frac{x-5}{2(x-4)}`},
-  {t:"Cancel the common factors $(x-3)$ and $(x-4)$.", m:R`\frac{\cancel{(x-3)}\,\cancel{(x-4)}}{\cancel{(x-3)}\,(x+3)}\cdot\frac{x-5}{2\,\cancel{(x-4)}}`},
-  {t:"Multiply what is left.", m:R`\frac{x-5}{2(x+3)}`, ans:1}
+{ topic:"Dividing rational expressions", prompt:R`Divide and simplify:`, math:R`\frac{x^2-7x+12}{x^2-9}\div\frac{2x-8}{x-5}`, steps:[
+  {t:R`To divide by a fraction, multiply by its reciprocal.`, m:R`\frac{x^2-7x+12}{x^2-9}\cdot\frac{x-5}{2x-8}`},
+  {t:R`Factor every numerator and denominator.`, m:R`x^2-7x+12=(x-3)(x-4)\qquad x^2-9=(x-3)(x+3)\qquad 2x-8=2(x-4)`},
+  {t:R`Rewrite the product in factored form.`, m:R`\frac{(x-3)(x-4)}{(x-3)(x+3)}\cdot\frac{x-5}{2(x-4)}`},
+  {t:R`Cancel the common factors $(x-3)$ and $(x-4)$.`, m:R`\frac{\cancel{(x-3)}\,\cancel{(x-4)}}{\cancel{(x-3)}\,(x+3)}\cdot\frac{x-5}{2\,\cancel{(x-4)}}`},
+  {t:R`Multiply what is left.`, m:R`\frac{x-5}{2(x+3)}`, ans:1}
 ]},
-{ topic:"Domain of a function", prompt:"Describe the domain for the function below. Write your answer in interval notation.", math:R`f(x)=\frac{\sqrt{x-4}}{x-9}`, steps:[
-  {t:"Look for two kinds of trouble: a negative number under a square root, and a zero denominator."},
-  {t:"The radicand must be zero or positive.", m:R`x-4\ge 0\quad\Longrightarrow\quad x\ge 4`},
-  {t:"The denominator cannot be zero.", m:R`x-9\ne 0\quad\Longrightarrow\quad x\ne 9`},
-  {t:"Combine: start at 4 (included) and go right, but remove the single point 9.", m:R`x\ge 4\ \text{ and }\ x\ne 9`},
-  {t:"Interval notation. Bracket at 4, parentheses around 9.", m:R`[\,4,\,9)\;\cup\;(9,\,\infty)`, ans:1}
+{ topic:"Domain of a function", prompt:R`Describe the domain for the function below. Write your answer in interval notation.`, math:R`f(x)=\frac{\sqrt{x-4}}{x-9}`, steps:[
+  {t:R`Look for two kinds of trouble: a negative number under a square root, and a zero denominator.`},
+  {t:R`The radicand must be zero or positive.`, m:R`x-4\ge 0\quad\Longrightarrow\quad x\ge 4`},
+  {t:R`The denominator cannot be zero.`, m:R`x-9\ne 0\quad\Longrightarrow\quad x\ne 9`},
+  {t:R`Combine: start at 4 (included) and go right, but remove the single point 9.`, m:R`x\ge 4\ \text{ and }\ x\ne 9`},
+  {t:R`Interval notation. Bracket at 4, parentheses around 9.`, m:R`[\,4,\,9)\;\cup\;(9,\,\infty)`, ans:1}
 ]},
-{ topic:"Logarithmic equation", prompt:"Solve for $x$. You may give the exact value or round to 4 decimal places.", math:R`\log(x+5)-\log(x+1)=1`, steps:[
-  {t:"Combine the logs with the quotient rule: $\log A-\log B=\log\dfrac{A}{B}$.", m:R`\log\!\left(\frac{x+5}{x+1}\right)=1`},
-  {t:"Rewrite in exponential form. $\log$ with no base shown means base 10.", m:R`\frac{x+5}{x+1}=10^{1}=10`},
-  {t:"Multiply both sides by $(x+1)$.", m:R`x+5=10x+10`},
-  {t:"Solve the linear equation.", m:R`-5=9x\quad\Longrightarrow\quad x=-\frac{5}{9}`},
-  {t:"Check the domain: both log arguments must be positive.", m:R`x+5=\tfrac{40}{9}>0\;\checkmark\qquad x+1=\tfrac{4}{9}>0\;\checkmark`},
-  {t:"Solution.", m:R`x=-\frac{5}{9}\approx -0.5556`, ans:1}
+{ topic:"Logarithmic equation", prompt:R`Solve for $x$. You may give the exact value or round to 4 decimal places.`, math:R`\log(x+5)-\log(x+1)=1`, steps:[
+  {t:R`Combine the logs with the quotient rule: $\log A-\log B=\log\dfrac{A}{B}$.`, m:R`\log\!\left(\frac{x+5}{x+1}\right)=1`},
+  {t:R`Rewrite in exponential form. $\log$ with no base shown means base 10.`, m:R`\frac{x+5}{x+1}=10^{1}=10`},
+  {t:R`Multiply both sides by $(x+1)$.`, m:R`x+5=10x+10`},
+  {t:R`Solve the linear equation.`, m:R`-5=9x\quad\Longrightarrow\quad x=-\frac{5}{9}`},
+  {t:R`Check the domain: both log arguments must be positive.`, m:R`x+5=\tfrac{40}{9}>0\;\checkmark\qquad x+1=\tfrac{4}{9}>0\;\checkmark`},
+  {t:R`Solution.`, m:R`x=-\frac{5}{9}\approx -0.5556`, ans:1}
 ]},
-{ topic:"Exponential function from two points", prompt:"Find the exponential function $f(x)=ab^{x}$ whose graph goes through the points $(0,3)$ and $(2,48)$.", steps:[
-  {t:"Use the point $(0,3)$ first. Since $b^0=1$, it gives $a$ right away.", m:R`3=a\,b^{0}=a\quad\Longrightarrow\quad a=3`},
-  {t:"Substitute $a=3$ and the point $(2,48)$.", m:R`48=3\,b^{2}`},
-  {t:"Solve for $b$. The base of an exponential function must be positive, so reject $b=-4$.", m:R`b^{2}=16\quad\Longrightarrow\quad b=4`},
-  {t:"Write the function.", m:R`f(x)=3\cdot 4^{x}`, ans:1},
-  {t:"Check with the second point.", m:R`f(2)=3\cdot 4^{2}=3\cdot 16=48\;\checkmark`}
+{ topic:"Exponential function from two points", prompt:R`Find the exponential function $f(x)=ab^{x}$ whose graph goes through the points $(0,3)$ and $(2,48)$.`, steps:[
+  {t:R`Use the point $(0,3)$ first. Since $b^0=1$, it gives $a$ right away.`, m:R`3=a\,b^{0}=a\quad\Longrightarrow\quad a=3`},
+  {t:R`Substitute $a=3$ and the point $(2,48)$.`, m:R`48=3\,b^{2}`},
+  {t:R`Solve for $b$. The base of an exponential function must be positive, so reject $b=-4$.`, m:R`b^{2}=16\quad\Longrightarrow\quad b=4`},
+  {t:R`Write the function.`, m:R`f(x)=3\cdot 4^{x}`, ans:1},
+  {t:R`Check with the second point.`, m:R`f(2)=3\cdot 4^{2}=3\cdot 16=48\;\checkmark`}
 ]},
-{ topic:"Exponential equation", prompt:"Solve. You may give the exact value or round to 4 decimal places.", math:R`e^{3x-2}=35`, steps:[
-  {t:"Take the natural log of both sides. $\ln$ undoes base $e$.", m:R`\ln\!\left(e^{3x-2}\right)=\ln 35\quad\Longrightarrow\quad 3x-2=\ln 35`},
-  {t:"Add 2 to both sides.", m:R`3x=\ln 35+2`},
-  {t:"Divide by 3. This is the exact value.", m:R`x=\frac{\ln 35+2}{3}`, ans:1},
-  {t:"Decimal value, using $\ln 35\approx 3.5553$.", m:R`x\approx\frac{3.5553+2}{3}\approx 1.8518`, ans:1}
+{ topic:"Exponential equation", prompt:R`Solve. You may give the exact value or round to 4 decimal places.`, math:R`e^{3x-2}=35`, steps:[
+  {t:R`Take the natural log of both sides. $\ln$ undoes base $e$.`, m:R`\ln\!\left(e^{3x-2}\right)=\ln 35\quad\Longrightarrow\quad 3x-2=\ln 35`},
+  {t:R`Add 2 to both sides.`, m:R`3x=\ln 35+2`},
+  {t:R`Divide by 3. This is the exact value.`, m:R`x=\frac{\ln 35+2}{3}`, ans:1},
+  {t:R`Decimal value, using $\ln 35\approx 3.5553$.`, m:R`x\approx\frac{3.5553+2}{3}\approx 1.8518`, ans:1}
 ]},
-{ topic:"Exact trigonometric value", prompt:"Find the exact value of", math:R`\tan\!\left(\frac{5\pi}{6}\right)`, steps:[
-  {t:"Locate the angle. $\dfrac{5\pi}{6}=150^\circ$, which is in Quadrant II.", m:R`\text{Reference angle}=\pi-\frac{5\pi}{6}=\frac{\pi}{6}\;(30^\circ)`},
-  {t:"Recall the values at the reference angle.", m:R`\sin\frac{\pi}{6}=\frac{1}{2}\qquad\cos\frac{\pi}{6}=\frac{\sqrt{3}}{2}`},
-  {t:"Apply Quadrant II signs: sine is positive, cosine is negative.", m:R`\sin\frac{5\pi}{6}=\frac{1}{2}\qquad\cos\frac{5\pi}{6}=-\frac{\sqrt{3}}{2}`},
-  {t:"Tangent is sine divided by cosine.", m:R`\tan\frac{5\pi}{6}=\frac{\;\frac{1}{2}\;}{-\frac{\sqrt{3}}{2}}=-\frac{1}{\sqrt{3}}`},
-  {t:"Rationalize the denominator.", m:R`\tan\!\left(\frac{5\pi}{6}\right)=-\frac{\sqrt{3}}{3}`, ans:1}
+{ topic:"Exact trigonometric value", prompt:R`Find the exact value of`, math:R`\tan\!\left(\frac{5\pi}{6}\right)`, steps:[
+  {t:R`Locate the angle. $\dfrac{5\pi}{6}=150^\circ$, which is in Quadrant II.`, m:R`\text{Reference angle}=\pi-\frac{5\pi}{6}=\frac{\pi}{6}\;(30^\circ)`},
+  {t:R`Recall the values at the reference angle.`, m:R`\sin\frac{\pi}{6}=\frac{1}{2}\qquad\cos\frac{\pi}{6}=\frac{\sqrt{3}}{2}`},
+  {t:R`Apply Quadrant II signs: sine is positive, cosine is negative.`, m:R`\sin\frac{5\pi}{6}=\frac{1}{2}\qquad\cos\frac{5\pi}{6}=-\frac{\sqrt{3}}{2}`},
+  {t:R`Tangent is sine divided by cosine.`, m:R`\tan\frac{5\pi}{6}=\frac{\;\frac{1}{2}\;}{-\frac{\sqrt{3}}{2}}=-\frac{1}{\sqrt{3}}`},
+  {t:R`Rationalize the denominator.`, m:R`\tan\!\left(\frac{5\pi}{6}\right)=-\frac{\sqrt{3}}{3}`, ans:1}
 ]},
-{ topic:"Right triangle application", prompt:"A person standing 120 feet from the base of a building observed the angle of elevation to the top of the building to be 68°. How tall is the building? (Give your answer to the nearest whole number.)", steps:[
-  {t:"Draw a right triangle. The 120 ft is adjacent to the 68° angle and the height $h$ is opposite it.", svg:figTri},
-  {t:"Tangent connects opposite and adjacent.", m:R`\tan 68^\circ=\frac{\text{opposite}}{\text{adjacent}}=\frac{h}{120}`},
-  {t:"Multiply both sides by 120.", m:R`h=120\,\tan 68^\circ`},
-  {t:"Evaluate. Make sure the calculator is in <b>degree</b> mode.", m:R`h\approx 120\,(2.4751)\approx 297.01`},
-  {t:"Round to the nearest whole number.", m:R`h\approx 297\text{ feet}`, ans:1}
+{ topic:"Right triangle application", prompt:R`A person standing 120 feet from the base of a building observed the angle of elevation to the top of the building to be 68°. How tall is the building? (Give your answer to the nearest whole number.)`, steps:[
+  {t:R`Draw a right triangle. The 120 ft is adjacent to the 68° angle and the height $h$ is opposite it.`, svg:figTri},
+  {t:R`Tangent connects opposite and adjacent.`, m:R`\tan 68^\circ=\frac{\text{opposite}}{\text{adjacent}}=\frac{h}{120}`},
+  {t:R`Multiply both sides by 120.`, m:R`h=120\,\tan 68^\circ`},
+  {t:R`Evaluate. Make sure the calculator is in <b>degree</b> mode.`, m:R`h\approx 120\,(2.4751)\approx 297.01`},
+  {t:R`Round to the nearest whole number.`, m:R`h\approx 297\text{ feet}`, ans:1}
 ]},
-{ topic:"Graph of a cosine function", prompt:"Let the trigonometric function $f$ be defined as $f(x)=-3\cos\!\left(\dfrac{\pi}{2}x\right)$. (a) Find the amplitude and the period of $f$. (b) Sketch one period of the graph of $f$.", steps:[
-  {t:"Part (a). Compare with the form $y=A\cos(Bx)$.", m:R`A=-3\qquad B=\frac{\pi}{2}`},
-  {t:"The amplitude is $|A|$. It is never negative.", m:R`\text{Amplitude}=|-3|=3`, ans:1},
-  {t:"The period is $\dfrac{2\pi}{B}$.", m:R`\text{Period}=\frac{2\pi}{\pi/2}=2\pi\cdot\frac{2}{\pi}=4`, ans:1},
-  {t:"Part (b). One period runs from $x=0$ to $x=4$. Divide it into four equal parts to get five key $x$-values.", m:R`\frac{\text{period}}{4}=1\quad\Longrightarrow\quad x=0,\ 1,\ 2,\ 3,\ 4`},
-  {t:"Cosine follows the pattern $1,\,0,\,-1,\,0,\,1$. Multiply each by $-3$.", m:R`\begin{array}{c|ccccc}x&0&1&2&3&4\\\hline \cos\!\left(\frac{\pi}{2}x\right)&1&0&-1&0&1\\ f(x)&-3&0&3&0&-3\end{array}`},
-  {t:"Plot the five key points.", svg:figGraph(false)},
-  {t:"Connect them with a smooth curve. The negative sign reflects the graph, so it starts at a minimum instead of a maximum.", svg:figGraph(true), ans:1}
+{ topic:"Graph of a cosine function", prompt:R`Let the trigonometric function $f$ be defined as $f(x)=-3\cos\!\left(\dfrac{\pi}{2}x\right)$. (a) Find the amplitude and the period of $f$. (b) Sketch one period of the graph of $f$.`, steps:[
+  {t:R`Part (a). Compare with the form $y=A\cos(Bx)$.`, m:R`A=-3\qquad B=\frac{\pi}{2}`},
+  {t:R`The amplitude is $|A|$. It is never negative.`, m:R`\text{Amplitude}=|-3|=3`, ans:1},
+  {t:R`The period is $\dfrac{2\pi}{B}$.`, m:R`\text{Period}=\frac{2\pi}{\pi/2}=2\pi\cdot\frac{2}{\pi}=4`, ans:1},
+  {t:R`Part (b). One period runs from $x=0$ to $x=4$. Divide it into four equal parts to get five key $x$-values.`, m:R`\frac{\text{period}}{4}=1\quad\Longrightarrow\quad x=0,\ 1,\ 2,\ 3,\ 4`},
+  {t:R`Cosine follows the pattern $1,\,0,\,-1,\,0,\,1$. Multiply each by $-3$.`, m:R`\begin{array}{c|ccccc}x&0&1&2&3&4\\\hline \cos\!\left(\frac{\pi}{2}x\right)&1&0&-1&0&1\\ f(x)&-3&0&3&0&-3\end{array}`},
+  {t:R`Plot the five key points.`, svg:figGraph(false)},
+  {t:R`Connect them with a smooth curve. The negative sign reflects the graph, so it starts at a minimum instead of a maximum.`, svg:figGraph(true), ans:1}
 ]}
 ];
 
