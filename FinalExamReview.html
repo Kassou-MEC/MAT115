@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 115 Final Review</title>
+<meta name="claude:search" content="Interactive practice review for the MAT 115/117 College Algebra and Trigonometry departmental final. Sixteen practice questions, each with a worked solution that is revealed one step at a time for projecting in class. The instructor presses Next step or Space to show each step and can pause at any step. A step-by-step exam review, solution walkthrough, or classroom presenter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout idea: one-screen presenter. Rail of 16 questions, large stage with the question and its revealed steps, fixed control bar. */
+:root{--bg:#f3f5f8;--surface:#ffffff;--ink:#131a2a;--ink-2:#4a5568;--line:#d5dae3;--accent:#a6192e;--accent-ink:#ffffff;--good:#0b6b4a;--good-bg:#e4f4ec;--hl:#fdf1f3;
+--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--zoom:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f141d;--surface:#171e2b;--ink:#eef1f6;--ink-2:#a3adbf;--line:#2c3648;--accent:#ff8090;--accent-ink:#1a0b0e;--good:#5fd3a4;--good-bg:#12302a;--hl:#261b24}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f141d;--surface:#171e2b;--ink:#eef1f6;--ink-2:#a3adbf;--line:#2c3648;--accent:#ff8090;--accent-ink:#1a0b0e;--good:#5fd3a4;--good-bg:#12302a;--hl:#261b24}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{font-size:calc(clamp(15px,0.9vw + 9px,24px)*var(--zoom))}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.45;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:.75rem 1rem;flex-wrap:wrap;padding:.55rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.top h1{font-family:var(--display);font-size:1.05rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.top .sub{color:var(--ink-2);font-size:.78rem}
+.top .sp{flex:1}
+.tool{display:flex;gap:.3rem;align-items:center}
+.tool button{background:transparent;border:1px solid var(--line);border-radius:.4rem;padding:.25rem .6rem;font-size:.8rem;min-height:2rem}
+.tool button:hover{border-color:var(--ink-2)}
+</style>
+<header class="top">
+  <h1>MAT 115/117 Final Review</h1>
+  <span class="sub">Practice version. Same question types as the final, different numbers.</span>
+  <span class="sp"></span>
+  <div class="tool" aria-label="Display">
+    <button id="zoomOut" type="button" aria-label="Smaller text">A−</button>
+    <button id="zoomIn" type="button" aria-label="Larger text">A+</button>
+    <button id="full" type="button">Full screen</button>
+  </div>
+</header>
+
+<style>
+.work{display:grid;grid-template-columns:auto 1fr;min-height:0}
+.rail{display:flex;flex-direction:column;gap:.3rem;padding:.6rem .5rem;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface)}
+.rail button{width:2.5rem;height:2.1rem;flex:none;border:1px solid var(--line);border-radius:.4rem;background:transparent;font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums;position:relative}
+.rail button:hover{border-color:var(--ink-2)}
+.rail button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rail button.done::after{content:"";position:absolute;top:.2rem;right:.2rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--good)}
+.rail button[aria-current="true"].done::after{background:var(--accent-ink)}
+.stage{overflow-y:auto;min-width:0;padding:1.1rem clamp(1rem,3vw,2.5rem) 2rem}
+.inner{max-width:62rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.q p{margin:0;font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.3;text-wrap:balance}
+.math{overflow-x:auto;overflow-y:hidden;padding:.25rem 0;font-size:1.25rem}
+.math .katex-display{margin:.3em 0}
+.meter{display:flex;align-items:center;gap:.6rem;color:var(--ink-2);font-size:.82rem;font-variant-numeric:tabular-nums}
+.pips{display:flex;gap:.25rem}
+.pips i{width:1.1rem;height:.3rem;border-radius:.2rem;background:var(--line)}
+.pips i.on{background:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.steps li{display:grid;grid-template-columns:2.2rem 1fr;gap:.75rem;padding:.7rem 1rem;border:1px solid var(--line);border-left:.3rem solid var(--line);border-radius:.5rem;background:var(--surface)}
+.steps li[hidden]{display:none}
+.steps li.now{border-left-color:var(--accent);background:var(--hl)}
+.steps li.ans{border-color:var(--good);border-left-color:var(--good);background:var(--good-bg)}
+.num{width:2rem;height:2rem;border-radius:50%;border:2px solid var(--ink-2);color:var(--ink-2);display:grid;place-items:center;font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}
+li.now .num{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+li.ans .num{border-color:var(--good);background:var(--good);color:var(--good-bg)}
+.body{min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.body .t{font-size:1.02rem}
+.body .lab{font-weight:600;color:var(--good);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.fig{max-width:100%;height:auto;display:block;margin:.3rem 0}
+.hint{color:var(--ink-2);font-size:.95rem;border:1px dashed var(--line);border-radius:.5rem;padding:.8rem 1rem}
+kbd{font-family:var(--body);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:.3rem;padding:0 .35em;background:var(--surface)}
+@media (max-width:700px){
+  .work{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .rail{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line)}
+  .top .sub{display:none}
+}
+</style>
+<div class="work">
+  <nav class="rail" id="rail" aria-label="Questions"></nav>
+  <main class="stage" id="stage">
+    <div class="inner">
+      <div class="eyebrow" id="eyebrow">Question 1</div>
+      <section class="q" aria-live="polite">
+        <p id="prompt"></p>
+        <div class="math" id="qmath"></div>
+      </section>
+      <div class="meter"><span id="count">Step 0 of 0</span><span class="pips" id="pips"></span></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="hint" id="hint">Press <b>Next step</b> or <kbd>Space</kbd> to reveal the first step. <kbd>←</kbd> hides the last step. <kbd>N</kbd> and <kbd>P</kbd> change the question. A slide clicker works too.</div>
+    </div>
+  </main>
+</div>
+
+<style>
+.bar{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.6rem 1rem;background:var(--surface);border-top:1px solid var(--line)}
+.bar button{border:1px solid var(--line);background:transparent;border-radius:.5rem;padding:.5rem .9rem;font-weight:500;font-size:.9rem;min-height:2.6rem}
+.bar button:hover:not(:disabled){border-color:var(--ink-2)}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;font-size:1.05rem;padding:.55rem 1.6rem;min-width:11rem}
+.bar .gap{width:1rem}
+@media (max-width:700px){.bar .primary{order:-1;flex-basis:100%}.bar .gap{display:none}.bar button{flex:1}}
+</style>
+<footer class="bar">
+  <button id="prevQ" type="button">← Question</button>
+  <span class="gap"></span>
+  <button id="back" type="button">Hide last step</button>
+  <button id="next" type="button" class="primary">Next step</button>
+  <button id="all" type="button">Show all steps</button>
+  <button id="reset" type="button">Reset</button>
+  <span class="gap"></span>
+  <button id="nextQ" type="button">Question →</button>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+const R = String.raw;
+
+/* ---------- figures ---------- */
+function figGraph(curve){
+  const X = x => 50 + (x + 1) * 80, Y = y => 190 - y * 42;
+  let s = '<svg class="fig" viewBox="0 0 560 380" width="560" role="img" aria-label="Graph of f(x) = -3 cos(pi x / 2) from x = 0 to x = 4">';
+  for (let x = -1; x <= 5; x++) s += `<line x1="${X(x)}" y1="${Y(4)}" x2="${X(x)}" y2="${Y(-4)}" stroke="var(--line)" stroke-width="1"/>`;
+  for (let y = -4; y <= 4; y++) s += `<line x1="${X(-1)}" y1="${Y(y)}" x2="${X(5)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/>`;
+  s += `<line x1="${X(-1)}" y1="${Y(0)}" x2="${X(5)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${X(0)}" y1="${Y(4)}" x2="${X(0)}" y2="${Y(-4)}" stroke="var(--ink)" stroke-width="2"/>`;
+  for (let x = 1; x <= 4; x++) s += `<text x="${X(x)}" y="${Y(0) + 18}" font-size="14" text-anchor="middle" fill="var(--ink-2)" dx="-9">${x}</text>`;
+  [3, -3].forEach(y => s += `<text x="${X(0) - 8}" y="${Y(y) + 5}" font-size="14" text-anchor="end" fill="var(--ink-2)">${y}</text>`);
+  s += `<text x="${X(5) - 4}" y="${Y(0) - 8}" font-size="15" font-style="italic" text-anchor="end" fill="var(--ink)">x</text><text x="${X(0) + 10}" y="${Y(4) + 12}" font-size="15" font-style="italic" fill="var(--ink)">y</text>`;
+  if (curve){
+    let d = '';
+    for (let i = 0; i <= 80; i++){ const x = i / 20; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(-3 * Math.cos(Math.PI * x / 2)).toFixed(1); }
+    s += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`;
+  }
+  [[0,-3,14,20],[1,0,10,-10],[2,3,0,-12],[3,0,10,-10],[4,-3,14,20]].forEach(([x,y,dx,dy]) => {
+    s += `<circle cx="${X(x)}" cy="${Y(y)}" r="6.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`;
+    s += `<text x="${X(x) + dx}" y="${Y(y) + dy}" font-size="14" font-weight="600" text-anchor="${dx ? 'start' : 'middle'}" fill="var(--ink)">(${x}, ${y < 0 ? '−' + (-y) : y})</text>`;
+  });
+  return s + '</svg>';
+}
+const figPen = '<svg class="fig" viewBox="0 0 460 210" width="460" role="img" aria-label="Rectangular pen against a barn. Two sides of length x and one side of length 900 minus 2x.">'
+  + '<rect x="30" y="10" width="400" height="50" fill="var(--line)" stroke="var(--ink-2)" stroke-width="1.5"/><text x="230" y="41" font-size="17" text-anchor="middle" fill="var(--ink)">Barn (no fence needed)</text>'
+  + '<path d="M90 60 V170 H370 V60" fill="none" stroke="var(--accent)" stroke-width="4"/>'
+  + '<text x="74" y="120" font-size="19" font-style="italic" text-anchor="end" fill="var(--ink)">x</text><text x="386" y="120" font-size="19" font-style="italic" fill="var(--ink)">x</text>'
+  + '<text x="230" y="196" font-size="19" text-anchor="middle" fill="var(--ink)">900 − 2<tspan font-style="italic">x</tspan></text></svg>';
+const figTri = '<svg class="fig" viewBox="0 0 380 290" width="380" role="img" aria-label="Right triangle. Base 120 feet, height h, angle of elevation 68 degrees.">'
+  + '<path d="M60 240 H250 V30 Z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>'
+  + '<path d="M232 240 V222 H250" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>'
+  + '<path d="M100 240 A40 40 0 0 0 87 210" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'
+  + '<text x="108" y="226" font-size="17" font-weight="600" fill="var(--accent)">68°</text>'
+  + '<text x="155" y="264" font-size="17" text-anchor="middle" fill="var(--ink)">120 ft (adjacent)</text>'
+  + '<text x="262" y="140" font-size="17" fill="var(--ink)"><tspan font-style="italic">h</tspan> (opposite)</text>'
+  + '<text x="60" y="264" font-size="14" text-anchor="middle" fill="var(--ink-2)">person</text><text x="250" y="20" font-size="14" text-anchor="middle" fill="var(--ink-2)">top of building</text>'
+  + '<text x="20" y="284" font-size="12" fill="var(--ink-2)">Not drawn to scale</text></svg>';
+
+/* ---------- questions ---------- */
+const P = [
+{ topic:"Absolute value inequality", prompt:"Solve for $x$. Give your answer as an interval.", math:R`5-3\,|x-2|\le -7`, steps:[
+  {t:"Isolate the absolute value. Subtract 5 from both sides.", m:R`-3\,|x-2|\le -12`},
+  {t:"Divide both sides by $-3$. Dividing by a negative number <b>flips</b> the inequality sign.", m:R`|x-2|\ge 4`},
+  {t:"The distance from 2 is at least 4. A &ldquo;greater than&rdquo; absolute value splits into two separate cases joined by <b>or</b>.", m:R`x-2\le -4\qquad\text{or}\qquad x-2\ge 4`},
+  {t:"Add 2 in each case.", m:R`x\le -2\qquad\text{or}\qquad x\ge 6`},
+  {t:"Write both pieces in interval notation. The endpoints are included, so use brackets.", m:R`(-\infty,\,-2\,]\;\cup\;[\,6,\,\infty)`, ans:1}
+]},
+{ topic:"Equation of a line", prompt:"Find the linear equation $y=mx+b$ for the line that passes through the points $(6,-2)$ and $(-3,-8)$.", steps:[
+  {t:"Find the slope with the slope formula.", m:R`m=\frac{y_2-y_1}{x_2-x_1}=\frac{-8-(-2)}{-3-6}=\frac{-6}{-9}=\frac{2}{3}`},
+  {t:"Substitute the slope and one point, say $(6,-2)$, into $y=mx+b$.", m:R`-2=\tfrac{2}{3}(6)+b`},
+  {t:"Simplify and solve for $b$.", m:R`-2=4+b\quad\Longrightarrow\quad b=-6`},
+  {t:"Write the equation.", m:R`y=\tfrac{2}{3}x-6`, ans:1},
+  {t:"Check with the other point, $(-3,-8)$.", m:R`\tfrac{2}{3}(-3)-6=-2-6=-8\;\checkmark`}
+]},
+{ topic:"System of linear equations", prompt:"Solve the following system of linear equations for $x$ and $y$. Write your answer as an ordered pair.", math:R`\begin{cases}-2x+3y=7\\[2pt] \;\;\,x+5y=16\end{cases}`, steps:[
+  {t:"Use substitution. The second equation has $x$ with coefficient 1, so solve it for $x$.", m:R`x=16-5y`},
+  {t:"Substitute this expression for $x$ in the first equation.", m:R`-2(16-5y)+3y=7`},
+  {t:"Distribute and combine like terms.", m:R`-32+10y+3y=7\quad\Longrightarrow\quad 13y=39\quad\Longrightarrow\quad y=3`},
+  {t:"Back-substitute $y=3$ to find $x$.", m:R`x=16-5(3)=1`},
+  {t:"Write the solution as an ordered pair $(x,y)$.", m:R`(1,\,3)`, ans:1},
+  {t:"Check in both original equations.", m:R`-2(1)+3(3)=7\;\checkmark\qquad 1+5(3)=16\;\checkmark`}
+]},
+{ topic:"Radical equation", prompt:"Solve for $x$.", math:R`x-\sqrt{x-5}=5`, steps:[
+  {t:"Isolate the radical on one side.", m:R`x-5=\sqrt{x-5}`},
+  {t:"Square both sides to remove the square root.", m:R`(x-5)^2=x-5`},
+  {t:"Expand and move everything to one side. Do not divide by $(x-5)$: that would lose a solution.", m:R`x^2-10x+25=x-5\quad\Longrightarrow\quad x^2-11x+30=0`},
+  {t:"Factor and solve.", m:R`(x-5)(x-6)=0\quad\Longrightarrow\quad x=5\ \text{ or }\ x=6`},
+  {t:"Squaring can create extraneous solutions, so check both in the <b>original</b> equation.", m:R`5-\sqrt{5-5}=5-0=5\;\checkmark\qquad 6-\sqrt{6-5}=6-1=5\;\checkmark`},
+  {t:"Both values work.", m:R`x=5\ \text{ and }\ x=6`, ans:1}
+]},
+{ topic:"Difference quotient", prompt:"Assuming $h\ne 0$, compute $\dfrac{f(x+h)-f(x)}{h}$ for the quadratic function", math:R`f(x)=-3x^2+5x`, steps:[
+  {t:"Find $f(x+h)$. Replace every $x$ with $(x+h)$.", m:R`f(x+h)=-3(x+h)^2+5(x+h)`},
+  {t:"Expand. Remember $(x+h)^2=x^2+2xh+h^2$.", m:R`f(x+h)=-3x^2-6xh-3h^2+5x+5h`},
+  {t:"Subtract $f(x)$. Use parentheses so the minus sign reaches every term.", m:R`f(x+h)-f(x)=\left(-3x^2-6xh-3h^2+5x+5h\right)-\left(-3x^2+5x\right)`},
+  {t:"The $-3x^2$ and $5x$ terms cancel. Every term left has a factor of $h$.", m:R`f(x+h)-f(x)=-6xh-3h^2+5h`},
+  {t:"Divide by $h$. Factor $h$ from the numerator and cancel.", m:R`\frac{h\,(-6x-3h+5)}{h}`},
+  {t:"Simplified difference quotient.", m:R`-6x-3h+5`, ans:1}
+]},
+{ topic:"Polynomial division", prompt:"Find the quotient and remainder.", math:R`(2x^2-7x+4)\div(x-3)`, steps:[
+  {t:"Divide the leading terms. This is the first term of the quotient.", m:R`\frac{2x^2}{x}=2x`},
+  {t:"Multiply $2x$ by the divisor and subtract from the dividend.", m:R`(2x^2-7x+4)-\underbrace{(2x^2-6x)}_{2x(x-3)}=-x+4`},
+  {t:"Divide the leading terms again. This is the next term of the quotient.", m:R`\frac{-x}{x}=-1`},
+  {t:"Multiply $-1$ by the divisor and subtract.", m:R`(-x+4)-\underbrace{(-x+3)}_{-1(x-3)}=1`},
+  {t:"The degree of 1 is less than the degree of $x-3$, so stop.", m:R`\text{Quotient: }2x-1\qquad\text{Remainder: }1`, ans:1},
+  {t:"Same result by synthetic division with $c=3$.", m:R`\begin{array}{r|rrr}3&2&-7&4\\&&6&-3\\\hline&2&-1&1\end{array}`},
+  {t:"Check: divisor × quotient + remainder gives back the dividend.", m:R`(x-3)(2x-1)+1=2x^2-7x+3+1=2x^2-7x+4\;\checkmark`}
+]},
+{ topic:"Maximizing area", prompt:"Chase wants to build a rectangular pen for his animals. One side of the pen will be against the barn; the other three sides will be enclosed with wire fencing. If Chase has 900 feet of fencing, what dimensions would maximize the area of the pen?", steps:[
+  {t:"Draw the pen and name the sides. Let $x$ be each side that touches the barn. The fence covers $x+x+\text{(long side)}=900$, so the long side is $900-2x$.", svg:figPen},
+  {t:"Write the area as a function of $x$.", m:R`A(x)=x\,(900-2x)=-2x^2+900x`},
+  {t:"This is a parabola that opens down ($a=-2$), so the maximum is at the vertex.", m:R`x=-\frac{b}{2a}=-\frac{900}{2(-2)}=225`},
+  {t:"Find the side parallel to the barn.", m:R`900-2(225)=450`},
+  {t:"Dimensions that maximize the area. The 450 ft side is parallel to the barn.", m:R`225\text{ ft}\times 450\text{ ft}`, ans:1},
+  {t:"The maximum area, if asked.", m:R`A(225)=225\cdot 450=101{,}250\text{ ft}^2`}
+]},
+{ topic:"Inverse function", prompt:"Find the inverse $f^{-1}(x)$ for the one-to-one function", math:R`f(x)=\frac{-2x-3}{5x+2}`, steps:[
+  {t:"Write $y$ in place of $f(x)$, then swap $x$ and $y$.", m:R`x=\frac{-2y-3}{5y+2}`},
+  {t:"Multiply both sides by $(5y+2)$ and distribute.", m:R`x(5y+2)=-2y-3\quad\Longrightarrow\quad 5xy+2x=-2y-3`},
+  {t:"Collect every term with $y$ on the left and everything else on the right.", m:R`5xy+2y=-2x-3`},
+  {t:"Factor out $y$.", m:R`y\,(5x+2)=-2x-3`},
+  {t:"Divide by $(5x+2)$.", m:R`y=\frac{-2x-3}{5x+2}`},
+  {t:"Write the inverse. This function is its own inverse, which is allowed.", m:R`f^{-1}(x)=\frac{-2x-3}{5x+2}`, ans:1}
+]},
+{ topic:"Dividing rational expressions", prompt:"Divide and simplify:", math:R`\frac{x^2-7x+12}{x^2-9}\div\frac{2x-8}{x-5}`, steps:[
+  {t:"To divide by a fraction, multiply by its reciprocal.", m:R`\frac{x^2-7x+12}{x^2-9}\cdot\frac{x-5}{2x-8}`},
+  {t:"Factor every numerator and denominator.", m:R`x^2-7x+12=(x-3)(x-4)\qquad x^2-9=(x-3)(x+3)\qquad 2x-8=2(x-4)`},
+  {t:"Rewrite the product in factored form.", m:R`\frac{(x-3)(x-4)}{(x-3)(x+3)}\cdot\frac{x-5}{2(x-4)}`},
+  {t:"Cancel the common factors $(x-3)$ and $(x-4)$.", m:R`\frac{\cancel{(x-3)}\,\cancel{(x-4)}}{\cancel{(x-3)}\,(x+3)}\cdot\frac{x-5}{2\,\cancel{(x-4)}}`},
+  {t:"Multiply what is left.", m:R`\frac{x-5}{2(x+3)}`, ans:1}
+]},
+{ topic:"Domain of a function", prompt:"Describe the domain for the function below. Write your answer in interval notation.", math:R`f(x)=\frac{\sqrt{x-4}}{x-9}`, steps:[
+  {t:"Look for two kinds of trouble: a negative number under a square root, and a zero denominator."},
+  {t:"The radicand must be zero or positive.", m:R`x-4\ge 0\quad\Longrightarrow\quad x\ge 4`},
+  {t:"The denominator cannot be zero.", m:R`x-9\ne 0\quad\Longrightarrow\quad x\ne 9`},
+  {t:"Combine: start at 4 (included) and go right, but remove the single point 9.", m:R`x\ge 4\ \text{ and }\ x\ne 9`},
+  {t:"Interval notation. Bracket at 4, parentheses around 9.", m:R`[\,4,\,9)\;\cup\;(9,\,\infty)`, ans:1}
+]},
+{ topic:"Logarithmic equation", prompt:"Solve for $x$. You may give the exact value or round to 4 decimal places.", math:R`\log(x+5)-\log(x+1)=1`, steps:[
+  {t:"Combine the logs with the quotient rule: $\log A-\log B=\log\dfrac{A}{B}$.", m:R`\log\!\left(\frac{x+5}{x+1}\right)=1`},
+  {t:"Rewrite in exponential form. $\log$ with no base shown means base 10.", m:R`\frac{x+5}{x+1}=10^{1}=10`},
+  {t:"Multiply both sides by $(x+1)$.", m:R`x+5=10x+10`},
+  {t:"Solve the linear equation.", m:R`-5=9x\quad\Longrightarrow\quad x=-\frac{5}{9}`},
+  {t:"Check the domain: both log arguments must be positive.", m:R`x+5=\tfrac{40}{9}>0\;\checkmark\qquad x+1=\tfrac{4}{9}>0\;\checkmark`},
+  {t:"Solution.", m:R`x=-\frac{5}{9}\approx -0.5556`, ans:1}
+]},
+{ topic:"Exponential function from two points", prompt:"Find the exponential function $f(x)=ab^{x}$ whose graph goes through the points $(0,3)$ and $(2,48)$.", steps:[
+  {t:"Use the point $(0,3)$ first. Since $b^0=1$, it gives $a$ right away.", m:R`3=a\,b^{0}=a\quad\Longrightarrow\quad a=3`},
+  {t:"Substitute $a=3$ and the point $(2,48)$.", m:R`48=3\,b^{2}`},
+  {t:"Solve for $b$. The base of an exponential function must be positive, so reject $b=-4$.", m:R`b^{2}=16\quad\Longrightarrow\quad b=4`},
+  {t:"Write the function.", m:R`f(x)=3\cdot 4^{x}`, ans:1},
+  {t:"Check with the second point.", m:R`f(2)=3\cdot 4^{2}=3\cdot 16=48\;\checkmark`}
+]},
+{ topic:"Exponential equation", prompt:"Solve. You may give the exact value or round to 4 decimal places.", math:R`e^{3x-2}=35`, steps:[
+  {t:"Take the natural log of both sides. $\ln$ undoes base $e$.", m:R`\ln\!\left(e^{3x-2}\right)=\ln 35\quad\Longrightarrow\quad 3x-2=\ln 35`},
+  {t:"Add 2 to both sides.", m:R`3x=\ln 35+2`},
+  {t:"Divide by 3. This is the exact value.", m:R`x=\frac{\ln 35+2}{3}`, ans:1},
+  {t:"Decimal value, using $\ln 35\approx 3.5553$.", m:R`x\approx\frac{3.5553+2}{3}\approx 1.8518`, ans:1}
+]},
+{ topic:"Exact trigonometric value", prompt:"Find the exact value of", math:R`\tan\!\left(\frac{5\pi}{6}\right)`, steps:[
+  {t:"Locate the angle. $\dfrac{5\pi}{6}=150^\circ$, which is in Quadrant II.", m:R`\text{Reference angle}=\pi-\frac{5\pi}{6}=\frac{\pi}{6}\;(30^\circ)`},
+  {t:"Recall the values at the reference angle.", m:R`\sin\frac{\pi}{6}=\frac{1}{2}\qquad\cos\frac{\pi}{6}=\frac{\sqrt{3}}{2}`},
+  {t:"Apply Quadrant II signs: sine is positive, cosine is negative.", m:R`\sin\frac{5\pi}{6}=\frac{1}{2}\qquad\cos\frac{5\pi}{6}=-\frac{\sqrt{3}}{2}`},
+  {t:"Tangent is sine divided by cosine.", m:R`\tan\frac{5\pi}{6}=\frac{\;\frac{1}{2}\;}{-\frac{\sqrt{3}}{2}}=-\frac{1}{\sqrt{3}}`},
+  {t:"Rationalize the denominator.", m:R`\tan\!\left(\frac{5\pi}{6}\right)=-\frac{\sqrt{3}}{3}`, ans:1}
+]},
+{ topic:"Right triangle application", prompt:"A person standing 120 feet from the base of a building observed the angle of elevation to the top of the building to be 68°. How tall is the building? (Give your answer to the nearest whole number.)", steps:[
+  {t:"Draw a right triangle. The 120 ft is adjacent to the 68° angle and the height $h$ is opposite it.", svg:figTri},
+  {t:"Tangent connects opposite and adjacent.", m:R`\tan 68^\circ=\frac{\text{opposite}}{\text{adjacent}}=\frac{h}{120}`},
+  {t:"Multiply both sides by 120.", m:R`h=120\,\tan 68^\circ`},
+  {t:"Evaluate. Make sure the calculator is in <b>degree</b> mode.", m:R`h\approx 120\,(2.4751)\approx 297.01`},
+  {t:"Round to the nearest whole number.", m:R`h\approx 297\text{ feet}`, ans:1}
+]},
+{ topic:"Graph of a cosine function", prompt:"Let the trigonometric function $f$ be defined as $f(x)=-3\cos\!\left(\dfrac{\pi}{2}x\right)$. (a) Find the amplitude and the period of $f$. (b) Sketch one period of the graph of $f$.", steps:[
+  {t:"Part (a). Compare with the form $y=A\cos(Bx)$.", m:R`A=-3\qquad B=\frac{\pi}{2}`},
+  {t:"The amplitude is $|A|$. It is never negative.", m:R`\text{Amplitude}=|-3|=3`, ans:1},
+  {t:"The period is $\dfrac{2\pi}{B}$.", m:R`\text{Period}=\frac{2\pi}{\pi/2}=2\pi\cdot\frac{2}{\pi}=4`, ans:1},
+  {t:"Part (b). One period runs from $x=0$ to $x=4$. Divide it into four equal parts to get five key $x$-values.", m:R`\frac{\text{period}}{4}=1\quad\Longrightarrow\quad x=0,\ 1,\ 2,\ 3,\ 4`},
+  {t:"Cosine follows the pattern $1,\,0,\,-1,\,0,\,1$. Multiply each by $-3$.", m:R`\begin{array}{c|ccccc}x&0&1&2&3&4\\\hline \cos\!\left(\frac{\pi}{2}x\right)&1&0&-1&0&1\\ f(x)&-3&0&3&0&-3\end{array}`},
+  {t:"Plot the five key points.", svg:figGraph(false)},
+  {t:"Connect them with a smooth curve. The negative sign reflects the graph, so it starts at a minimum instead of a maximum.", svg:figGraph(true), ans:1}
+]}
+];
+
+/* ---------- rendering ---------- */
+const $ = id => document.getElementById(id);
+const hasK = typeof katex !== 'undefined';
+function tex(s, disp){
+  if (!hasK) return '<code>' + s.replace(/</g,'&lt;') + '</code>';
+  try { return katex.renderToString(s, {displayMode:!!disp, throwOnError:false}); } catch(e){ return '<code>' + s + '</code>'; }
+}
+function rich(s){ return s.split('$').map((part, i) => i % 2 ? tex(part, false) : part).join(''); }
+
+let cur = 0;
+const shown = P.map(() => 0);
+
+function buildRail(){
+  $('rail').innerHTML = P.map((p, i) => `<button type="button" data-i="${i}" title="${p.topic}" aria-label="Question ${i + 1}: ${p.topic}">${i + 1}</button>`).join('');
+  $('rail').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ go(+b.dataset.i); blurIfMouse(e, b); } });
+}
+function drawQuestion(){
+  const p = P[cur];
+  $('eyebrow').textContent = `Question ${cur + 1} of ${P.length} · ${p.topic}`;
+  $('prompt').innerHTML = rich(p.prompt);
+  $('qmath').innerHTML = p.math ? tex(p.math, true) : '';
+  $('qmath').hidden = !p.math;
+  $('steps').innerHTML = p.steps.map((s, i) =>
+    `<li hidden class="${s.ans ? 'ans' : ''}"><span class="num">${i + 1}</span><div class="body">${s.ans ? '<span class="lab">Answer</span>' : ''}${s.t ? `<div class="t">${rich(s.t)}</div>` : ''}${s.m ? `<div class="math">${tex(s.m, true)}</div>` : ''}${s.svg || ''}</div></li>`).join('');
+  $('pips').innerHTML = p.steps.map(() => '<i></i>').join('');
+  $('stage').scrollTop = 0;
+  update(false);
+}
+function update(scroll){
+  const p = P[cur], n = p.steps.length, k = shown[cur];
+  [...$('steps').children].forEach((li, i) => { li.hidden = i >= k; li.classList.toggle('now', i === k - 1); });
+  [...$('pips').children].forEach((el, i) => el.classList.toggle('on', i < k));
+  $('count').textContent = `Step ${k} of ${n}`;
+  $('hint').hidden = k > 0;
+  const last = cur === P.length - 1;
+  $('next').textContent = k < n ? 'Next step' : (last ? 'All done' : 'Next question →');
+  $('next').disabled = k >= n && last;
+  $('back').disabled = k === 0;
+  $('reset').disabled = k === 0;
+  $('all').disabled = k >= n;
+  $('prevQ').disabled = cur === 0;
+  $('nextQ').disabled = last;
+  [...$('rail').children].forEach((b, i) => {
+    b.setAttribute('aria-current', i === cur ? 'true' : 'false');
+    b.classList.toggle('done', shown[i] >= P[i].steps.length);
+  });
+  if (scroll && k > 0){
+    const li = $('steps').children[k - 1];
+    li.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  }
+}
+function go(i){
+  if (i < 0 || i >= P.length) return;
+  cur = i;
+  drawQuestion();
+  const b = $('rail').children[cur];
+  if (b) b.scrollIntoView({block:'nearest', inline:'nearest'});
+  try { if (location.hash !== '#q' + (cur + 1)) history.replaceState(null, '', '#q' + (cur + 1)); } catch(e){}
+}
+function next(){ if (shown[cur] < P[cur].steps.length){ shown[cur]++; update(true); } else go(cur + 1); }
+function back(){ if (shown[cur] > 0){ shown[cur]--; update(true); } }
+function all(){ shown[cur] = P[cur].steps.length; update(true); }
+function reset(){ shown[cur] = 0; update(false); $('stage').scrollTop = 0; }
+
+/* ---------- controls ---------- */
+function blurIfMouse(e, el){ if (e.detail > 0) el.blur(); }
+[['next',next],['back',back],['all',all],['reset',reset],['prevQ',() => go(cur - 1)],['nextQ',() => go(cur + 1)]]
+  .forEach(([id, fn]) => $(id).addEventListener('click', e => { fn(); blurIfMouse(e, e.currentTarget); }));
+
+let zoom = 1;
+try { zoom = parseFloat(localStorage.getItem('mat115-zoom')) || 1; } catch(e){}
+function setZoom(z){
+  zoom = Math.min(1.8, Math.max(0.7, Math.round(z * 10) / 10));
+  document.documentElement.style.setProperty('--zoom', zoom);
+  try { localStorage.setItem('mat115-zoom', zoom); } catch(e){}
+}
+setZoom(zoom);
+$('zoomIn').addEventListener('click', e => { setZoom(zoom + 0.1); blurIfMouse(e, e.currentTarget); });
+$('zoomOut').addEventListener('click', e => { setZoom(zoom - 0.1); blurIfMouse(e, e.currentTarget); });
+function fullscreen(){
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  } catch(e){}
+}
+$('full').addEventListener('click', e => { fullscreen(); blurIfMouse(e, e.currentTarget); });
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const onBtn = e.target.closest && e.target.closest('button');
+  if (onBtn && (e.key === ' ' || e.key === 'Enter')) return;
+  const map = {
+    ' ':next, 'ArrowRight':next, 'PageDown':next, 'Enter':next,
+    'ArrowLeft':back, 'PageUp':back, 'Backspace':back,
+    'n':() => go(cur + 1), 'N':() => go(cur + 1), 'ArrowDown':() => go(cur + 1),
+    'p':() => go(cur - 1), 'P':() => go(cur - 1), 'ArrowUp':() => go(cur - 1),
+    'a':all, 'A':all, 'r':reset, 'R':reset, 'f':fullscreen, 'F':fullscreen,
+    '+':() => setZoom(zoom + 0.1), '=':() => setZoom(zoom + 0.1), '-':() => setZoom(zoom - 0.1)
+  };
+  const fn = map[e.key];
+  if (fn){ e.preventDefault(); fn(); }
+});
+
+function fromHash(){ const m = /^#q(\d+)$/.exec(location.hash); return m ? Math.min(P.length, Math.max(1, +m[1])) - 1 : 0; }
+window.addEventListener('hashchange', () => { const i = fromHash(); if (i !== cur) go(i); });
+buildRail();
+go(fromHash());
+</script>
+</body>
+</html>
